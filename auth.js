@@ -47,7 +47,7 @@ document.addEventListener("DOMContentLoaded", () => {
     alert("Account created successfully!");
 
     // ⬇️ Redirect to login page
-    window.location.href = "auth.html";
+    window.location.href = "index.html";
 
 } catch (err) {
     console.error(err);
