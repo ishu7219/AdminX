@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>User Portal</title>
+  <link rel="stylesheet" href="user.css">
+
+  <script type="module" src="firebase-init.js"></script>
+  <script type="module" src="documents-db.js"></script>
+  <script type="module" src="user-portal.js"></script>
+</head>
+
+<body>
+  <div class="container">
+    <h1>📄 Your Documents</h1>
+    <table>
+      <thead>
+        <tr>
+          <th>Document</th>
+          <th>Status</th>
+          <th>Action</th>
+        </tr>
+      </thead>
+      <tbody id="userDocTable"></tbody>
+    </table>
+  </div>
+</body>
+</html>

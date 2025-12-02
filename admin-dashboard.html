@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Admin Dashboard</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+<link rel="stylesheet" href="dashboard.css">
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script type="module" src="firebase-init.js"></script>
+<script type="module" src="dashboard.js" defer></script>
+</head>
+<body>
+
+<div class="container">
+
+  <aside class="sidebar">
+      <h2 class="logo">⚙️ Admin</h2>
+      <ul class="menu">
+          <li class="menu-item active" onclick="location.href='admin-dashboard.html'">📊 Dashboard</li>
+          <li class="menu-item" onclick="location.href='users.html'">👥 Users</li>
+          <li class="menu-item" onclick="location.href='pending-approvals.html'">⏳ Pending Approvals</li>
+          <li class="menu-item" onclick="location.href='documents.html'">📄 Documents</li>
+          <li class="menu-item logout" onclick="location.href='auth.html'">🚪 Logout</li>
+      </ul>
+  </aside>
+
+  <!-- MAIN CONTENT -->
+  <main class="content">
+
+      <h1>📊 Admin Dashboard</h1>
+
+      <!-- CARDS WITH MINI PIE CHARTS -->
+      <div class="cards">
+          <div class="card">
+              <h3>👥 Total Users</h3>
+              <canvas class="mini-chart" id="chart-total"></canvas>
+              <div class="stat-number" id="totalUsers" style="margin-top:8px;font-weight:700;color:#1F3C88"></div>
+          </div>
+
+          <div class="card">
+              <h3>⏳ Pending</h3>
+              <canvas class="mini-chart" id="chart-pending"></canvas>
+              <div class="stat-number" id="pendingUsers" style="margin-top:8px;font-weight:700;color:#F9A826"></div>
+          </div>
+
+          <div class="card">
+              <h3>✔️ Approved</h3>
+              <canvas class="mini-chart" id="chart-approved"></canvas>
+              <div class="stat-number" id="approvedUsers" style="margin-top:8px;font-weight:700;color:#4CAF50"></div>
+          </div>
+
+          <div class="card">
+              <h3>❌ Rejected</h3>
+              <canvas class="mini-chart" id="chart-rejected"></canvas>
+              <div class="stat-number" id="rejectedUsers" style="margin-top:8px;font-weight:700;color:#E53935"></div>
+          </div>
+      </div>
+
+      <!-- ADD USER FORM -->
+      <div class="add-user-section">
+          <h2>➕ Add New User</h2>
+
+          <form id="userForm">
+              <input type="text" id="username" placeholder="👤 Username" required>
+              <input type="email" id="email" placeholder="✉️ Email" required>
+              <input type="text" id="role" placeholder="🛠️ Role" required>
+              <button type="submit">Add User</button>
+          </form>
+      </div>
+
+      <!-- USER TABLE -->
+      <div class="user-table-section">
+          <h2>📋 Manage Users</h2>
+
+          <table>
+              <thead>
+                  <tr>
+                      <th>👤 Username</th>
+                      <th>✉️ Email</th>
+                      <th>🛠️ Role</th>
+                      <th>Status</th>
+                      <th>Added At</th>
+                      <th>Actions</th>
+                  </tr>
+              </thead>
+
+              <tbody id="userTableBody">
+              </tbody>
+          </table>
+      </div>
+
+  </main>
+
+</div>
+
+</body>
+</html>
+

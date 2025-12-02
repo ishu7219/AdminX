@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Pending Approvals - Admin</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <link rel="stylesheet" href="dashboard.css">
+
+  <!-- Firebase -->
+  <script type="module" src="firebase-init.js"></script>
+
+  <!-- Pending JS -->
+  <script type="module" src="pending.js"></script>
+</head>
+
+<body>
+
+<div class="container">  
+
+    <aside class="sidebar">
+      <h2 class="logo">⚙️ Admin</h2>
+      <ul class="menu">
+        <li class="menu-item" onclick="location.href='admin-dashboard.html'">📊 Dashboard</li>
+        <li class="menu-item" onclick="location.href='users.html'">👥 Users</li>
+        <li class="menu-item active" onclick="location.href='pending-approvals.html'">⏳ Pending Approvals</li>
+        <li class="menu-item" onclick="location.href='documents.html'">📄 Documents</li>
+        <li class="menu-item logout" onclick="location.href='auth.html'">🚪 Logout</li>
+      </ul>
+    </aside>
+
+    <main class="content">
+      <h1>⏳ Pending Approvals</h1>
+
+      <div class="user-table-section">
+        <table>
+          <thead>
+            <tr>
+              <th>Username</th>
+              <th>Email</th>
+              <th>Role</th>
+              <th>Added At</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="pendingTable"></tbody>
+        </table>
+      </div>
+    </main>
+
+</div>
+
+</body>
+</html>

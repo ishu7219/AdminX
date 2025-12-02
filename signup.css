@@ -1,0 +1,229 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Poppins", sans-serif;
+}
+
+.container {
+    display: flex;
+    height: 100vh;
+}
+
+/* LEFT PANEL ------------------------ */
+.left-side {
+    width: 60%;
+    background: #ffffff;
+    padding: 50px 70px;
+    display: flex;
+     flex-direction: column;
+}
+
+
+.logo {
+    width: 50px;
+    margin-bottom: 20px;
+}
+
+.left-side h1 {
+    font-size: 40px;
+    color: #1F3C88;
+    font-weight: 700;
+    text-align: center;
+    margin-bottom: 8px;
+}
+.left-side p{
+    font-size: 40px;
+}
+.subtitle {
+    text-align: center;
+    color: #444;
+    margin-bottom: 40px;
+}
+
+/* GRID INPUTS (exact like screenshot) */
+.form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 28px 38px;
+    margin-bottom: 25px;
+}
+
+.input-group label {
+    font-size: 14px;
+    font-weight: 500;
+    color: #1F3C88;      /* Blue like screenshot */
+    margin-bottom: 6px;
+}
+
+.input-group input {
+    width: 100%;
+    background: #ffffff;
+    padding: 13px 15px;
+    border-radius: 15px;
+
+    /* FULL YELLOW BORDER AROUND */
+    border: 2px solid #F9A826;
+
+    /* STRONGER BOTTOM YELLOW BORDER */
+    border-bottom-width: 5px;   /* 2px or 3px as you want */
+
+    font-size: 15px;
+    outline: none;
+}
+
+
+.input-group input::placeholder {
+    color: #777;
+}
+
+/* Login Now text */
+.already {
+    margin-top: 10px;
+    font-size: 14px;
+}
+
+.already a {
+    color: #1F3C88;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+/* SIGN-IN BUTTON */
+.signup-btn {
+    margin-top: 20px;
+    width: 150px;
+    padding: 12px 0;
+    background: #1F3C88;
+    color: white;
+    border-radius: 7px;
+    border: none;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    align-self: center;     /* center button */
+}
+
+.signup-btn:hover {
+    background: #19306E;
+}
+
+/* FOOTER LINKS */
+.footer-links {
+    margin-top: auto;
+    margin-bottom: 20px;
+    display: flex;
+    justify-content: space-between;
+    font-size: 14px;
+    color: #444;
+}
+
+.footer-links a {
+    text-decoration: none;
+    color: #444;
+}
+
+/* RIGHT PANEL ------------------------- */
+.right-side {
+    width: 40%;
+    background: #1F3C88;
+    color: white;
+    padding: 70px 60px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    text-align: center;
+    overflow: hidden;
+}
+/* Google Button */
+.google-btn, .google-auth-btn {
+    width: 100%;
+    background-color: #ffffff;
+    color: #444;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    padding: 12px;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    margin-top: 15px;
+    transition: 0.3s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+}
+
+.google-btn:hover,
+.google-auth-btn:hover {
+    background-color: #f5f5f5;
+    border-color: #ccc;
+    transform: translateY(-2px);
+}
+
+/* Google Icon for button (auto add icon) */
+.google-btn::before,
+.google-auth-btn::before {
+    content: "";
+    width: 20px;
+    height: 20px;
+    background-image: url("https://cdn.jsdelivr.net/gh/devicons/devicon/icons/google/google-original.svg");
+    background-size: cover;
+    background-position: center;
+}
+
+/* Role Select Dropdown */
+#signup-role {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    margin: 10px 0;
+    font-size: 15px;
+    background-color: #fff;
+    transition: 0.2s ease;
+    cursor: pointer;
+}
+
+#signup-role:hover {
+    border-color: #007bff;
+}
+
+#signup-role:focus {
+    border-color: #0056d2;
+    outline: none;
+    box-shadow: 0 0 5px rgba(0, 123, 255, 0.4);
+}
+
+/* SignUp & Login Buttons */
+.login-btn,
+.signup-btn {
+    width: 100%;
+    background-color: #ff9f1c;
+    border: none;
+    padding: 14px;
+    font-size: 16px;
+    font-weight: 700;
+    border-radius: 8px;
+    color: #fff;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.login-btn:hover,
+.signup-btn:hover {
+    background-color: #ff8d00;
+    transform: translateY(-2px);
+}
+
+
+
+.illustration {
+    height: 100%;
+    width: 130%;
+    object-fit: cover;
+    object-position: left;   /* always keep LEFT side in view */
+    transform: translateX(5%); /* push image left to hide right area */
+}

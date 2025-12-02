@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>User Management</title>
+    <link rel="stylesheet" href="users.css">
+
+    <script type="module" src="firebase-init.js"></script>
+    <script type="module" src="users.js"></script>
+</head>
+
+<body>
+
+<div class="container">
+
+    <aside class="sidebar">
+        <h2 class="logo">⚙️ Admin</h2>
+        <ul class="menu">
+            <li class="menu-item" onclick="location.href='admin-dashboard.html'">📊 Dashboard</li>
+            <li class="menu-item active" onclick="location.href='users.html'">👥 Users</li>
+            <li class="menu-item" onclick="location.href='pending-approvals.html'">⏳ Pending Approvals</li>
+            <li class="menu-item" onclick="location.href='documents.html'">📄 Documents</li>
+            <li class="menu-item logout" onclick="location.href='auth.html'">🚪 Logout</li>
+        </ul>
+    </aside>
+
+    <main class="content">
+
+        <h1>👥 User Management</h1>
+
+        <div class="add-user-section">
+            <h2>➕ Add New User</h2>
+
+            <form id="addUserForm">
+                <input type="text" id="u-name" placeholder="Username" required>
+                <input type="email" id="u-email" placeholder="Email" required>
+                <input type="text" id="u-role" placeholder="Role" required>
+                <button type="submit">Add User</button>
+            </form>
+        </div>
+
+        <div class="user-table-section">
+            <h2>📋 Manage Users</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Username</th>
+                        <th>Email</th>
+                        <th>Role</th>
+                        <th>Status</th>
+                        <th>Reason</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody id="userTableBody"></tbody>
+            </table>
+        </div>
+
+    </main>
+</div>
+
+</body>
+</html>

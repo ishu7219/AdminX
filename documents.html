@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Documents - Admin</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <!-- Main Dashboard CSS -->
+  <link rel="stylesheet" href="dashboard.css">
+
+  <!-- Firebase -->
+  <script type="module" src="firebase-init.js"></script>
+  <script type="module" src="documents-db.js"></script>
+  <script type="module" src="documents.js"></script>
+
+<style>
+
+/* ---------- PAGE TITLE ---------- */
+.content h1 {
+    font-size: 28px;
+    font-weight: 700;
+    color: #1F3C88;
+    margin-bottom: 20px;
+}
+
+/* ---------- CREATE DOCUMENT CARD ---------- */
+.add-user-section {
+    background: #ffffff;
+    padding: 25px;
+    border-radius: 14px;
+    box-shadow: 0px 2px 12px rgba(0,0,0,0.08);
+    width: 100%;
+}
+
+.add-user-section h2 {
+    font-size: 20px;
+    font-weight: 700;
+    color: #1F3C88;
+    margin-bottom: 10px;
+}
+
+.add-user-section label {
+    font-size: 15px;
+    font-weight: 600;
+    color: #333;
+    margin-top: 12px;
+    display: block;
+}
+
+/* Document Name Input */
+#docName {
+    width: 40%;
+    padding: 12px;
+    border-radius: 10px;
+    border: 1px solid #ccc;
+    font-size: 15px;
+    outline: none;
+    transition: 0.2s;
+    margin-bottom: 10px;
+}
+#docName:focus {
+    border-color: #1F3C88;
+    box-shadow: 0 0 5px rgba(31,60,136,0.3);
+}
+
+/* Users Select Box */
+#userSelect {
+    width: 100%;
+    min-height: 130px;
+    padding: 10px;
+    border-radius: 10px;
+    border: 1px solid #c9c9c9;
+    font-size: 15px;
+    outline: none;
+    transition: 0.2s;
+}
+#userSelect:focus {
+    border-color: #1F3C88;
+    box-shadow: 0 0 5px rgba(31,60,136,0.3);
+}
+
+/* Create Document Button */
+.login-btn {
+    background: #1F3C88;
+    color: white;
+    padding: 12px 22px;
+    font-size: 15px;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    margin-top: 18px;
+    transition: 0.25s ease;
+}
+.login-btn:hover {
+    background: #14285f;
+    transform: translateY(-2px);
+}
+
+/* ---------- DOCUMENT TABLE ---------- */
+.user-table-section {
+    background: #ffffff;
+    padding: 25px;
+    border-radius: 14px;
+    margin-top: 30px;
+    box-shadow: 0px 2px 12px rgba(0,0,0,0.08);
+}
+
+.user-table-section h2 {
+    font-size: 20px;
+    font-weight: 700;
+    color: #1F3C88;
+}
+
+/* Table Style */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 12px;
+}
+
+thead {
+    background: #1F3C88;
+    color: white;
+}
+thead th {
+    padding: 12px;
+    font-size: 15px;
+    text-align: left;
+}
+
+tbody td {
+    padding: 12px;
+    font-size: 14px;
+    border-bottom: 1px solid #e0e0e0;
+}
+
+/* ---------- ACTION BUTTONS ---------- */
+.btn-action {
+    padding: 8px 14px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    border: none;
+    transition: 0.25s ease;
+    margin-right: 6px;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+
+/* Approve Button */
+.btn-approve {
+    background: #4CAF50;
+    color: white;
+    box-shadow: 0px 3px 8px rgba(76, 175, 80, 0.3);
+}
+.btn-approve:hover {
+    background: #3e8e41;
+    transform: translateY(-2px);
+    box-shadow: 0px 4px 10px rgba(76, 175, 80, 0.45);
+}
+
+/* Delete Button */
+.btn-delete {
+    background: #E53935;
+    color: white;
+    box-shadow: 0px 3px 8px rgba(229, 57, 53, 0.3);
+}
+.btn-delete:hover {
+    background: #c62828;
+    transform: translateY(-2px);
+    box-shadow: 0px 4px 10px rgba(229, 57, 53, 0.45);
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+  <aside class="sidebar">
+    <h2 class="logo">⚙️ Admin</h2>
+    <ul class="menu">
+      <li class="menu-item" onclick="location.href='admin-dashboard.html'">📊 Dashboard</li>
+      <li class="menu-item" onclick="location.href='users.html'">👥 Users</li>
+      <li class="menu-item" onclick="location.href='pending-approvals.html'">⏳ Pending Approvals</li>
+      <li class="menu-item active" onclick="location.href='documents.html'">📄 Documents</li>
+      <li class="menu-item logout" onclick="location.href='auth.html'">🚪 Logout</li>
+    </ul>
+  </aside>
+
+  <!-- MAIN CONTENT -->
+  <main class="content">
+    <h1>📄 Document Approval</h1>
+
+    <!-- CREATE NEW DOCUMENT -->
+    <div class="add-user-section">
+      <h2>Create New Document</h2>
+
+      <label>Document Name</label>
+      <input id="docName" placeholder="Enter document name">
+
+      <label>Select Users (In order)</label>
+      <select id="userSelect" multiple></select>
+
+      <button onclick="createDocument()" class="login-btn">Create Document</button>
+    </div>
+
+    <!-- DOCUMENT LIST TABLE -->
+    <div class="user-table-section">
+      <h2>Created Documents</h2>
+
+      <table>
+        <thead>
+          <tr>
+            <th>Document</th>
+            <th>Order</th>
+            <th>Current</th>
+            <th>Status</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody id="docTable"></tbody>
+      </table>
+    </div>
+
+  </main>
+</div>
+
+</body>
+</html>

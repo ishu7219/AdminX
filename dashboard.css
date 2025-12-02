@@ -1,0 +1,273 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Poppins", sans-serif;
+}
+
+body {
+    background: #f5f7ff;
+}
+
+.container {
+    display: flex;
+    height: 100vh;
+}
+
+/* SIDEBAR */
+.sidebar {
+    width: 300px;
+    background: #1F3C88;
+    color: white;
+    padding: 25px 18px;
+
+    position: fixed;   /* ⭐ FIXED SIDEBAR */
+    top: 0;
+    left: 0;
+    height: 100vh;     /* full height */
+    overflow-y: auto;  /* scroll inside if needed */
+}
+
+
+.logo {
+    font-size: 26px;
+    font-weight: 700;
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.menu li {
+    padding: 12px;
+    border-radius: 8px;
+    margin-bottom: 12px;
+    cursor: pointer;
+}
+
+.menu .active,
+.menu li:hover {
+    background: #F9A826;
+    color: #1F3C88;
+}
+
+/* CONTENT */
+.content {
+    padding: 40px;
+    width: calc(100% - 300px);
+    margin-left: 300px;  /* ⭐ push content away from fixed sidebar */
+}
+
+
+.content h1 {
+    font-size: 30px;
+    color: #1F3C88;
+}
+
+/* CARDS */
+/* CARD GRID */
+.cards {
+    margin-top: 20px;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 25px;
+}
+
+/* ENHANCED CARD */
+.card {
+    background: rgba(255, 255, 255, 0.9);
+    padding: 25px 20px;
+    border-radius: 18px;
+    text-align: center;
+    position: relative;
+
+    /* glass + shadow */
+    backdrop-filter: blur(8px);
+    box-shadow: 0 8px 24px rgba(0,0,0,0.10);
+
+    /* smooth animation */
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+/* CARD HOVER EFFECT */
+.card:hover {
+    transform: translateY(-6px) scale(1.03);
+    box-shadow: 0 12px 26px rgba(0,0,0,0.18);
+    border: 2px solid #F9A826;
+}
+
+
+.card h3 {
+    font-size: 18px;
+    color: #1F3C88;
+    font-weight: 600;
+    margin-bottom: 12px;
+}
+
+/* MINI PIE CHART FLOAT ANIMATION */
+.mini-chart {
+    width: 95px !important;
+    height: 95px !important;
+    margin: 0 auto;
+
+    animation: floatChart 3s ease-in-out infinite;
+}
+
+@keyframes floatChart {
+    0%   { transform: translateY(0px); }
+    50%  { transform: translateY(-6px); }
+    100% { transform: translateY(0px); }
+}
+
+
+/* ADD USER SECTION */
+.add-user-section,
+.user-table-section {
+    margin-top: 40px;
+    background: white;
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 0 5px 12px rgba(0,0,0,0.08);
+}
+
+#userForm {
+    display: flex;
+    gap: 15px;
+}
+
+#userForm input {
+    padding: 12px;
+    border: 2px solid #1F3C88;
+    border-radius: 10px;
+}
+
+#userForm button {
+    background: #F9A826;
+    padding: 12px 20px;
+    border: none;
+    border-radius: 10px;
+    color: white;
+    font-weight: 600;
+}
+
+/* TABLE */
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+thead {
+    background: #1F3C88;
+    color: white;
+}
+
+th, td {
+    padding: 12px;
+}
+
+.approve-btn {
+    background: #4CAF50;
+    color: white;
+    padding: 6px 12px;
+    border-radius: 6px;
+}
+
+.reject-btn {
+    background: #E53935;
+    color: white;
+    padding: 6px 12px;
+    border-radius: 6px;
+}
+/* ===========================================================
+   SUPER ATTRACTIVE BUTTONS FOR DASHBOARD (FINAL VERSION)
+   =========================================================== */
+
+/* UNIVERSAL BUTTON STYLE */
+.btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 14px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    border: none;
+    transition: 0.25s ease-in-out;
+}
+
+/* Approve (Green) */
+.btn-approve {
+    background: #4CAF50;
+    color: white;
+    box-shadow: 0px 3px 8px rgba(76, 175, 80, 0.35);
+}
+.btn-approve:hover {
+    background: #3e8e41;
+    transform: translateY(-2px);
+}
+
+/* Reject (Yellow) */
+.btn-reject {
+    background: #F9A826;
+    color: white;
+    box-shadow: 0px 3px 8px rgba(249, 168, 38, 0.35);
+}
+.btn-reject:hover {
+    background: #d8890b;
+    transform: translateY(-2px);
+}
+
+/* Delete (Red) */
+.btn-delete {
+    background: #E53935;
+    color: white;
+    box-shadow: 0px 3px 8px rgba(229, 57, 53, 0.35);
+}
+.btn-delete:hover {
+    background: #c62828;
+    transform: translateY(-2px);
+}
+
+/* Icon sizes */
+.btn i {
+    font-style: normal;
+    font-weight: 700;
+    font-size: 15px;
+}
+
+
+.card:hover {
+    box-shadow: 0 12px 28px rgba(0,0,0,0.15);
+    border: 2px solid transparent;
+    background-image: linear-gradient(white, white), 
+                      linear-gradient(90deg, #F9A826, #1F3C88);
+    background-origin: border-box;
+    background-clip: content-box, border-box;
+}
+/* ----- STATUS BADGES ----- */
+
+.badge {
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.badge-pending {
+    background: #fff4d1;
+    color: #b88700;
+    border: 1px solid #ffdd8a;
+}
+
+.badge-approved {
+    background: #d9ffe1;
+    color: #0b7a28;
+    border: 1px solid #8df5a9;
+}
+
+.badge-rejected {
+    background: #ffe4e4;
+    color: #c00202;
+    border: 1px solid #ff9d9d;
+}

@@ -1,0 +1,227 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+/* MAIN CONTAINER */
+.container {
+    display: flex;
+    height: 100vh;
+}
+
+/* LEFT SIDE */
+.left-side {
+    width: 60%;
+    padding: 30px 40px;
+    display: flex;
+    flex-direction: column;
+}
+/* Google Button */
+.google-btn, .google-auth-btn {
+    width: 50%;
+    margin-left: 130px;
+    background-color: #ffffff;
+    color: #444;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    padding: 12px;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    margin-top: 15px;
+    transition: 0.3s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+}
+
+.google-btn:hover,
+.google-auth-btn:hover {
+    background-color: #f5f5f5;
+    border-color: #ccc;
+    transform: translateY(-2px);
+}
+
+/* Google Icon for button (auto add icon) */
+.google-btn::before,
+.google-auth-btn::before {
+    content: "";
+    width: 20px;
+    height: 20px;
+    background-image: url("https://cdn.jsdelivr.net/gh/devicons/devicon/icons/google/google-original.svg");
+    background-size: cover;
+    background-position: center;
+}
+
+/* Role Select Dropdown */
+#signup-role {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    margin: 10px 0;
+    font-size: 15px;
+    background-color: #fff;
+    transition: 0.2s ease;
+    cursor: pointer;
+}
+
+#signup-role:hover {
+    border-color: #007bff;
+}
+
+#signup-role:focus {
+    border-color: #0056d2;
+    outline: none;
+    box-shadow: 0 0 5px rgba(0, 123, 255, 0.4);
+}
+
+/* SignUp & Login Buttons */
+.login-btn,
+.signup-btn {
+    width: 100%;
+    background-color: #ff9f1c;
+    border: none;
+    padding: 14px;
+    font-size: 16px;
+    font-weight: 700;
+    border-radius: 8px;
+    color: #fff;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.login-btn:hover,
+.signup-btn:hover {
+    background-color: #ff8d00;
+    transform: translateY(-2px);
+}
+
+.logo {
+    width: 45px;
+    margin-bottom: 20px;
+}
+
+.illustration {
+    width: 94%;
+    max-width: 720px;
+    margin-top: 30px;
+    align-self: center;
+}
+
+/* RIGHT SIDE */
+
+.right-side {
+    width: 40%;
+    background: #1F3C88;
+    color: white;
+    padding: 70px 60px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    text-align: center;
+    overflow: hidden;
+}
+
+
+/* HEADING */
+.right-side h1 {
+    font-size: 40px;
+    font-weight: 700;
+    line-height: 50px;
+    margin-bottom: 10px;
+}
+
+/* SUBTITLE */
+.subtitle {
+    font-size: 30px;
+    opacity: 0.7;
+    margin-bottom: 45px;
+}
+
+/* INPUT GROUP */
+.input-group {
+    width: 80%;
+    margin: 0 auto 30px auto;
+    text-align: left;
+}
+
+.input-group label {
+    font-size: 15px;
+    color: white;
+    margin-bottom: 6px;
+    display: block;
+}
+
+/* WHITE BOX + SMALL CURVE + YELLOW BOTTOM */
+.input-group input {
+    width: 100%;
+    padding: 18px 15px;
+    background: #ffffff;
+    border-radius: 20px;
+    border: none;
+    border-bottom: 8px solid #F9A826;
+    font-size: 15px;
+    color: #333;
+    outline: none;
+}
+
+.input-group input::placeholder {
+    color: #777;
+}
+
+/* LOGIN BUTTON */
+.login-btn {
+    width: 40%;
+    margin: 20px auto 0 auto;
+    padding: 14px;
+    background: #F9A826;
+    color: white;
+    border: none;
+    border-radius: 20px;   /* small curve */
+    font-size: 18px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.login-btn:hover {
+    background: #e1921d;
+}
+
+/* SIGN-UP TEXT */
+.bottom-text {
+    margin-top: 20px;
+    font-size: 15px;
+}
+
+.bottom-text a {
+    color: #F9A826;
+    text-decoration: none;
+    font-weight: 500;
+}
+
+/* FOOTER LINKS */
+.footer-links {
+    width: 80%;
+    font-size: 14px;
+    display: flex;
+    justify-content: space-between;
+    margin-top: auto;   /* pushes footer to the bottom */
+    margin-bottom: -40px; /* small spacing from bottom */
+}
+
+
+.footer-links a {
+    color: white;
+    opacity: 0.85;
+    text-decoration: none;
+}
+.footer-links a:hover {
+    opacity: 1;
+}
